@@ -1,0 +1,616 @@
+
+/* =================================
+   TRIO BURGERS - ESTILIZAÇÃO
+================================= */
+
+:root {
+  --brown: #5A2E1A;
+  --dark: #1A1210;
+  --orange: #FF7100;
+  --yellow: #FFC357;
+  --cream: #FFF3E0;
+  --red: #E63946;
+  --text: #1A1210;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--brown);
+  color: var(--cream);
+  font-family: "Nunito", Arial, sans-serif;
+}
+
+
+/* =================================
+   CABEÇALHO
+================================= */
+
+.topbar {
+  min-height: 78px;
+  padding: 0 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 38px;
+  background: var(--dark);
+  border-top: 4px solid var(--brown);
+  position: relative;
+  z-index: 10;
+}
+
+.brand {
+  width: 82px;
+  height: 65px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--yellow);
+  text-decoration: none;
+  line-height: .82;
+  font-weight: 1000;
+  font-size: 13px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.brand-burgers {
+  height: 22px;
+  width: 58px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 2px;
+}
+
+.brand-burgers i {
+  display: block;
+  width: 19px;
+  height: 13px;
+  background: var(--yellow);
+  border-radius: 12px 12px 4px 4px;
+  border-bottom: 3px solid var(--orange);
+  position: relative;
+}
+
+.brand-burgers i:nth-child(2) {
+  height: 19px;
+  width: 23px;
+}
+
+.brand-burgers i::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 4px;
+  border-top: 2px dotted var(--brown);
+}
+
+/* NAV CENTRALIZADO NA TELA */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.navigation a,
+.footer a {
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.navigation a {
+  font-size: 13px;
+  transition: .2s;
+  align-items: center;
+}
+
+.navigation a:hover,
+.navigation .active {
+  color: var(--yellow);
+  font-weight: 900;
+  font-size: 17px;
+}
+
+.order-button {
+  margin-left: auto;
+  padding: 8px 18px;
+  border-radius: 24px;
+  color: var(--cream);
+  background: var(--red);
+  font-size: 11px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+
+/* =================================
+   ÁREA PRINCIPAL
+================================= */
+
+.menu-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 10px 4.1% 44px;
+  background: var(--brown);
+}
+
+.menu-section > h1 {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 34px;
+  text-align: center;
+  font-size: clamp(34px, 5vw, 42px);
+  line-height: 1.5;
+  font-weight: 1000;
+}
+
+
+/* =================================
+   DECORAÇÕES DO FUNDO
+   Sempre atrás dos cards
+================================= */
+
+/* Alface */
+
+.menu-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+
+  width: 390px;
+  height: 340px;
+
+  left: -190px;
+  top: 245px;
+
+  opacity: .85;
+  transform: rotate(-22deg);
+
+  background:
+    radial-gradient(
+      ellipse at 42% 45%,
+      #718b1b 0 31%,
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 68% 40%,
+      #879c25 0 34%,
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 50% 70%,
+      #a2b63d 0 37%,
+      transparent 38%
+    );
+}
+
+/* Tomate e queijo */
+
+.best-sellers {
+  isolation: isolate;
+  position: relative;
+}
+
+.best-sellers::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+
+  width: 360px;
+  height: 360px;
+
+  right: -230px;
+  top: -40px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 40% 35%,
+      var(--red) 0 55%,
+      #b92732 56% 100%
+    );
+
+  opacity: .9;
+}
+
+.best-sellers::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+
+  width: 340px;
+  height: 300px;
+
+  left: -230px;
+  top: 180px;
+
+  border-radius: 50%;
+  background: var(--yellow);
+  opacity: .9;
+  transform: rotate(-20deg);
+}
+
+
+/* =================================
+   SEÇÕES DO CARDÁPIO
+================================= */
+
+.product-section {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+
+  width: min(100%, 600px);
+  margin: 0 auto 58px;
+}
+
+.product-section h2 {
+  position: relative;
+  z-index: 2;
+
+  margin: 0 0 34px 12px;
+
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 1000;
+}
+
+
+/* =================================
+   GRADE DOS PRODUTOS
+================================= */
+
+.product-grid {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 185px);
+
+  justify-content: space-between;
+  gap: 32px 18px;
+}
+
+
+/* =================================
+   CARDS
+================================= */
+
+.product-card {
+  width: 185px;
+  min-height: 230px;
+
+  padding: 19px 19px 14px;
+
+  background: var(--cream);
+  color: var(--text);
+
+  border-radius: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  position: relative;
+  z-index: 1;
+
+  transition: transform .2s ease,
+              box-shadow .2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px #1A121055;
+}
+
+.product-card img {
+  width: 100%;
+  height: 108px;
+
+  object-fit: cover;
+
+  display: block;
+  margin-bottom: 12px;
+}
+
+.product-card h3 {
+  margin-bottom: 3px;
+
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 1000;
+}
+
+.product-card p {
+  margin-bottom: 10px;
+
+  max-width: 145px;
+
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.card-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: auto;
+  padding: 5px 14px;
+
+  min-width: 65px;
+
+  border-radius: 20px;
+
+  background: var(--orange);
+  color: var(--dark);
+
+  font-size: 9px;
+  font-weight: 1000;
+  text-decoration: none;
+
+  transition: .2s;
+}
+
+.card-button:hover {
+  background: var(--yellow);
+  transform: scale(1.04);
+}
+
+
+/* =================================
+   MAIS VENDIDOS
+================================= */
+
+.best-sellers {
+  margin-top: 62px;
+}
+
+.best-sellers h2 {
+  color: var(--red);
+  margin-bottom: 32px;
+}
+
+
+/* =================================
+   COMBOS
+================================= */
+
+.combos {
+  margin-top: 78px;
+  margin-bottom: 0;
+}
+
+.combos h2 {
+  margin-left: 0;
+  margin-bottom: 30px;
+}
+
+
+/* =================================
+   RODAPÉ
+================================= */
+
+.footer {
+  background: var(--dark);
+
+  padding: 24px 8% 30px;
+
+  min-height: 205px;
+
+  display: grid;
+
+  grid-template-columns:
+    1.3fr 1fr 1.2fr 1fr;
+
+  gap: 35px;
+
+  font-size: 12px;
+}
+
+.footer-brand {
+  text-align: center;
+}
+
+.footer-brand strong,
+.footer-column strong {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 1000;
+  color: var(--yellow);
+}
+
+.footer-brand p {
+  margin: 0;
+  line-height: 1.3;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.footer-column strong {
+  margin-bottom: 8px;
+}
+
+
+/* =================================
+   TABLETS E TELAS MENORES
+================================= */
+
+@media (max-width: 700px) {
+
+  .topbar {
+    min-height: 72px;
+    padding: 8px 4%;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    width: 62px;
+  }
+
+  .navigation {
+    position: static;
+    transform: none;
+
+    gap: 13px;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .navigation a {
+    font-size: 11px;
+  }
+
+  .navigation a:hover,
+  .navigation .active {
+    font-size: 13px;
+  }
+
+  .order-button {
+    padding: 7px 11px;
+    font-size: 10px;
+  }
+
+  .menu-section {
+    padding: 12px 5% 36px;
+  }
+
+  .menu-section > h1 {
+    margin-bottom: 25px;
+  }
+
+  .product-section {
+    width: 100%;
+    margin-bottom: 48px;
+  }
+
+  .product-section h2 {
+    margin-left: 5px;
+    margin-bottom: 22px;
+    font-size: 24px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 185px));
+    justify-content: space-around;
+    gap: 18px 12px;
+  }
+
+  .product-card {
+    width: 100%;
+    min-height: 215px;
+    padding: 13px;
+    border-radius: 17px;
+  }
+
+  .product-card img {
+    height: 100px;
+    margin-bottom: 10px;
+  }
+
+  .product-card h3 {
+    font-size: 13px;
+  }
+
+  .product-card p {
+    font-size: 9px;
+  }
+
+  .best-sellers {
+    margin-top: 45px;
+  }
+
+  .combos {
+    margin-top: 55px;
+  }
+
+  .footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+    padding: 28px 7%;
+  }
+
+  .footer-brand {
+    text-align: left;
+  }
+}
+
+
+/* =================================
+   CELULARES
+================================= */
+
+@media (max-width: 420px) {
+
+  .topbar {
+    justify-content: space-between;
+  }
+
+  .navigation {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-around;
+    padding: 7px 0 3px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .product-card {
+    width: 100%;
+    min-height: 205px;
+    padding: 10px;
+  }
+
+  .product-card img {
+    height: 83px;
+  }
+
+  .product-card h3 {
+    font-size: 12px;
+  }
+
+  .product-card p {
+    font-size: 8px;
+  }
+
+  .card-button {
+    padding: 5px 10px;
+  }
+
+  .footer {
+    font-size: 11px;
+  }
+}
